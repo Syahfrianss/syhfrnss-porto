@@ -1,0 +1,672 @@
+export type Language = 'en' | 'id';
+
+export interface NavItem {
+  id: string;
+  label: string;
+  href: string;
+}
+
+export interface EducationItem {
+  id: string;
+  institution: string;
+  degree: string;
+  gpa?: string;
+  period: string;
+  location: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  category: 'fullstack' | 'creative-ai' | 'devops';
+  highlights: string[];
+  tags: string[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  client: string;
+  category: string;
+  description: string;
+  image: string;
+  techStack: string[];
+}
+
+export interface TechItem {
+  name: string;
+  category: 'technical' | 'tools';
+  accent: string;
+}
+
+export interface CertificateItem {
+  id: string;
+  issuer: string;
+  date: string;
+  title: string;
+  subtitle: string;
+  credentialCode: string;
+  category: string;
+}
+
+export interface PortfolioContent {
+  navItems: NavItem[];
+  hero: {
+    name: string;
+    role: string;
+    location: string;
+    tagline: string;
+    viewProjectsCta: string;
+    contactCta: string;
+    uploadPhoto: string;
+    changePhoto: string;
+    resetPhoto: string;
+    modernPrefix: string;
+    kineticRoles: { ghost: string; main: string }[];
+    statsHeading: string;
+    statsDegree: string;
+    statsRolesLabel: string;
+    statsProjectsLabel: string;
+    aboutLabel: string;
+    aboutHeading: string;
+    aboutText: string;
+    aboutPillars: string[];
+    educationSubtitle: string;
+    educationHeading: string;
+    education: EducationItem[];
+  };
+  experienceSection: {
+    kicker: string;
+    heading: string;
+    subtitle: string;
+    filters: { id: 'all' | ExperienceItem['category']; label: string }[];
+    showDetails: string;
+    hideDetails: string;
+    items: ExperienceItem[];
+  };
+  projectsSection: {
+    kicker: string;
+    heading: string;
+    subtitle: string;
+    expandPreview: string;
+    detailsBtn: string;
+    items: ProjectItem[];
+  };
+  skillsSection: {
+    kicker: string;
+    heading: string;
+    techTitle: string;
+    techSubtitle: string;
+    toolsTitle: string;
+    toolsSubtitle: string;
+    certsTitle: string;
+    certsSubtitle: string;
+    certsCountSuffix: string;
+    certBadgeLabel: string;
+    certPreviewBtn: string;
+    certificates: CertificateItem[];
+  };
+  contactSection: {
+    kicker: string;
+    heading: string;
+    descriptionPrefix: string;
+    roleOne: string;
+    roleTwo: string;
+    descriptionMiddle: string;
+    descriptionSuffix: string;
+    emailLabel: string;
+    copyEmailBtn: string;
+    copiedBtn: string;
+    copiedToast: string;
+    phoneLabel: string;
+    linkedinLabel: string;
+    githubLabel: string;
+    location: string;
+    copyrightSuffix: string;
+    backToTop: string;
+  };
+  modal: {
+    closeLabel: string;
+    closeBtn: string;
+    certHeader: string;
+    awardedTo: string;
+  };
+}
+
+export const HERO_IMAGE_PATH = '/assets/aistudio/3d_me_52c210d6.png';
+
+export const TECHNICAL_SKILLS: TechItem[] = [
+  { name: 'Next.js', category: 'technical', accent: '#c084fc' },
+  { name: 'Laravel', category: 'technical', accent: '#a855f7' },
+  { name: 'PostgreSQL', category: 'technical', accent: '#818cf8' },
+  { name: 'MySQL', category: 'technical', accent: '#a855f7' },
+  { name: 'JavaScript', category: 'technical', accent: '#c084fc' },
+  { name: 'PHP', category: 'technical', accent: '#818cf8' },
+  { name: 'Python', category: 'technical', accent: '#c084fc' },
+];
+
+export const TOOL_PLATFORMS: TechItem[] = [
+  { name: 'Visual Studio Code', category: 'tools', accent: '#a855f7' },
+  { name: 'Git', category: 'tools', accent: '#c084fc' },
+  { name: 'Docker', category: 'tools', accent: '#818cf8' },
+  { name: 'Figma', category: 'tools', accent: '#c084fc' },
+  { name: 'Supabase', category: 'tools', accent: '#a855f7' },
+  { name: 'Adobe Premiere', category: 'tools', accent: '#c084fc' },
+  { name: 'CapCut', category: 'tools', accent: '#818cf8' },
+];
+
+export const CONTACT_DATA = {
+  email: 'syahfrianarrafi@gmail.com',
+  phoneDisplay: '081282644995',
+  whatsappExactUrl: 'https://wa.me/6281282644995',
+  linkedinLabel: 'Syahfrian Arrafi',
+  linkedinUrl: 'https://linkedin.com/in/syahfrian-arrafi',
+  githubLabel: 'Syahfrianss',
+  githubUrl: 'https://github.com/Syahfrianss',
+};
+
+export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
+  en: {
+    navItems: [
+      { id: 'profile', label: 'Profile', href: '#profile' },
+      { id: 'experience', label: 'Experience', href: '#experience' },
+      { id: 'projects', label: 'Projects', href: '#projects' },
+      { id: 'skills-achievements', label: 'Skills & Achievements', href: '#skills-achievements' },
+      { id: 'collaborate', label: "Let's Collaborate", href: '#collaborate' },
+    ],
+    hero: {
+      name: 'Achmad Syahfrian Arrafi',
+      role: 'Fullstack Developer & Informatic Systems',
+      location: 'Malang Regency, East Java',
+      tagline:
+        'Combining modern web architecture, precision database engineering, and intelligent AI-powered digital solutions.',
+      viewProjectsCta: 'View Projects',
+      contactCta: 'Contact Me',
+      uploadPhoto: 'Use Custom 3D Photo',
+      changePhoto: 'Change 3D Photo',
+      resetPhoto: 'Reset',
+      modernPrefix: 'A Modern',
+      kineticRoles: [
+        { ghost: 'AI ENGINEER', main: 'FULLSTACK DEV' },
+        { ghost: 'NEXT.JS & LARAVEL', main: 'WEB ARCHITECT' },
+        { ghost: 'INFORMATIC SYSTEMS', main: 'RAG AI BUILDER' },
+      ],
+      statsHeading: 'Academic & Engineering',
+      statsDegree: 'B.Sc. Information Systems · UNMER Malang',
+      statsRolesLabel: 'Industry Roles',
+      statsProjectsLabel: 'Key Projects',
+      aboutLabel: 'About Me',
+      aboutHeading: 'Building Scalable & Precision Fullstack Web Solutions',
+      aboutText:
+        'Information Systems Bachelor graduate from Universitas Merdeka Malang (GPA 3.74/4.00). Experienced in web application development, database management, and end-to-end software engineering processes, along with additional expertise in AI and digital content. Adaptable, detail-oriented, creative, analytical, and ready to contribute professionally.',
+      aboutPillars: ['Adaptable & Analytical', 'Web & Database Engineering', 'AI & Digital Content'],
+      educationSubtitle: 'Academic Background',
+      educationHeading: 'Education',
+      education: [
+        {
+          id: 'unmer',
+          institution: 'Universitas Merdeka Malang',
+          degree: 'B.Sc. in Information Systems',
+          gpa: 'GPA: 3.74/4.00',
+          period: '2022 – 2026',
+          location: 'Malang, East Java',
+        },
+        {
+          id: 'smkn5',
+          institution: 'SMK Negeri 5 Malang',
+          degree: 'Software Engineering',
+          period: '2019 – 2022',
+          location: 'Malang, East Java',
+        },
+      ],
+    },
+    experienceSection: {
+      kicker: '01. Career Track',
+      heading: 'Work & Internship Experience',
+      subtitle:
+        'Hands-on contributions across modern web application engineering, AI integration, database management, and Docker CI/CD pipelines.',
+      filters: [
+        { id: 'all', label: 'All Experience' },
+        { id: 'fullstack', label: 'Fullstack Web' },
+        { id: 'creative-ai', label: 'AI & Creative' },
+        { id: 'devops', label: 'Docker & CI/CD' },
+      ],
+      showDetails: 'View Details',
+      hideDetails: 'Hide Details',
+      items: [
+        {
+          id: 'karya-babatan',
+          company: 'CV Karya Babatan',
+          role: 'Freelance Fullstack Developer',
+          period: 'April 2026 – July 2026',
+          location: 'Malang, East Java',
+          category: 'fullstack',
+          highlights: [
+            'Designed and developed a corporate web application using Next.js, Supabase, and PostgreSQL to elevate the company’s digital presence.',
+            'Implemented a real-time AI chatbot feature as a digital assistant for website visitors.',
+            'Built a Custom CMS (Content Management System) for streamlined internal content administration.',
+            'Integrated the chatbot with Retrieval-Augmented Generation (RAG) so AI responses remain grounded in official company documents and minimize hallucination.',
+          ],
+          tags: ['Next.js', 'Supabase', 'PostgreSQL', 'Custom CMS', 'RAG AI'],
+        },
+        {
+          id: 'avatara',
+          company: 'PT. Avatara Generasi Istimewa',
+          role: 'Creative Content & Livestreaming Assistant Intern',
+          period: 'May 2025 – Dec 2025',
+          location: 'Malang, East Java',
+          category: 'creative-ai',
+          highlights: [
+            'Operated and managed AI-powered faceswap and rotator livestream sessions on TikTok across multiple affiliate accounts (F&B, beauty, electronics) using AvataraLabs, including real-time performance monitoring and camera setup.',
+            'Drafted content scripts and AI storytelling flows with AvataraLabs while producing video and audio assets for TikTok affiliate channels.',
+            'Created AI-driven visual content from image assets using Symphony AI, generated voiceovers with AI audio tools, and edited videos in CapCut.',
+            'Conducted content ideation and strategy research tailored for affiliate niches (3C & Electronics, Food & Beverage, Fashion).',
+          ],
+          tags: ['AvataraLabs', 'Symphony AI', 'CapCut', 'AI Livestream', 'Content Strategy'],
+        },
+        {
+          id: 'ptim-unmer',
+          company: 'Center for Information Technology & Multimedia UNMER',
+          role: 'Web Development Intern',
+          period: 'Oct 2024 – Jan 2025',
+          location: 'Malang, East Java',
+          category: 'devops',
+          highlights: [
+            'Built a full-stack CRUD web application using Laravel 11 and PostgreSQL with Ajax and DataTables integration inside a Dockerized environment.',
+            'Migrated local XAMPP applications to Docker-based infrastructure to improve development efficiency and environment consistency.',
+            'Implemented role-based authentication via Laravel Breeze with separate login and registration flows for administrators and general users.',
+            'Configured automated CI/CD deployment pipelines using GitLab and practiced core DevOps & DevSecOps workflows.',
+          ],
+          tags: ['Laravel 11', 'PostgreSQL', 'Docker', 'Ajax & DataTables', 'GitLab CI/CD'],
+        },
+        {
+          id: 'fti-unmer',
+          company: 'Faculty of Information Technology UNMER',
+          role: 'Web Development Intern',
+          period: 'March 2024 – August 2024',
+          location: 'Malang, East Java',
+          category: 'fullstack',
+          highlights: [
+            'Migrated the official Faculty of Information Technology website from WordPress to modern Next.js as part of the frontend engineering team to improve speed and scalability.',
+            'Developed and styled core UI components (Navbar, Header, Footer, and Homepage sections) using Next.js and CSS.',
+            'Collaborated closely with frontend and backend engineers using Git for task distribution and code reviews.',
+          ],
+          tags: ['Next.js', 'CSS', 'UI Redesign', 'Git Collaboration'],
+        },
+      ],
+    },
+    projectsSection: {
+      kicker: '02. Selected Work',
+      heading: 'Featured Projects',
+      subtitle:
+        'Click any preview image to inspect the full interface and system architecture in the Lightbox viewer.',
+      expandPreview: 'Expand Preview',
+      detailsBtn: 'Details',
+      items: [
+        {
+          id: 'proj-karya-babatan',
+          title: 'Company Profile, Custom CMS & RAG AI Chatbot',
+          client: 'CV Karya Babatan',
+          category: 'Fullstack Web & RAG AI',
+          description:
+            'A digital corporate information platform equipped with a Custom CMS for autonomous content management and a RAG-based AI virtual assistant that answers visitor questions in real time grounded in official company documents.',
+          image: '/src/assets/images/project_cms_rag_1796283968654.jpg',
+          techStack: ['Next.js', 'Supabase', 'PostgreSQL', 'RAG AI'],
+        },
+        {
+          id: 'proj-sistem-manajemen',
+          title: 'Integrated Data Management System',
+          client: 'PTIM UNMER Malang',
+          category: 'Fullstack CRUD & DevOps',
+          description:
+            'A full-stack CRUD web application featuring real-time data operations via Ajax & DataTables, multi-role authentication (Admin & User), Docker containerization, and automated CI/CD pipelines through GitLab.',
+          image: '/src/assets/images/project_crud_laravel_1796283969619.jpg',
+          techStack: ['Laravel 11', 'PostgreSQL', 'Docker', 'GitLab CI/CD', 'Ajax'],
+        },
+        {
+          id: 'proj-portal-fti',
+          title: 'Official Web Portal Revamp',
+          client: 'Faculty of Information Technology UNMER',
+          category: 'Frontend Migration & UI',
+          description:
+            'Migration of the official faculty portal from WordPress to modern Next.js alongside a complete UI redesign (Navbar, Header, Footer, Homepage) for faster load times, responsiveness, and maintainability.',
+          image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          techStack: ['Next.js', 'CSS', 'Git'],
+        },
+      ],
+    },
+    skillsSection: {
+      kicker: '03. Capabilities & Recognition',
+      heading: 'Skills & Achievements',
+      techTitle: 'Technical Skills',
+      techSubtitle: 'Programming languages, frameworks, and database systems',
+      toolsTitle: 'Tools & Platforms',
+      toolsSubtitle: 'Development tooling, UI design, and media editing suite',
+      certsTitle: 'Certifications & Achievements',
+      certsSubtitle: 'Click any certificate card to view its full-size preview.',
+      certsCountSuffix: 'Certificates & Seminars',
+      certBadgeLabel: 'Official Certificate',
+      certPreviewBtn: 'Preview',
+      certificates: [
+        {
+          id: 'cert-unmer-career',
+          issuer: 'Unmer Career Center',
+          date: 'September 2026',
+          title: 'Personal Branding Softskill Seminar',
+          subtitle:
+            'Participant of the Softskill Seminar "Dare to Dream, Dare to Go Global: Enhance Personal Branding."',
+          credentialCode: 'UCC-PB-2026-09',
+          category: 'Seminar & Soft Skills',
+        },
+        {
+          id: 'cert-fti-talent',
+          issuer: 'FTI Talent Upgrade 2026',
+          date: 'August 2026',
+          title: 'Soft Skills, Industrial Class & Career Counseling',
+          subtitle:
+            'Training program covering Soft Skills, Industrial Class, & Career Counseling at the Faculty of Information Technology.',
+          credentialCode: 'FTI-TU-2026-08',
+          category: 'Industrial Training',
+        },
+        {
+          id: 'cert-senasif-10',
+          issuer: 'SENASIF 10',
+          date: 'August 2026',
+          title: 'National Seminar Presenter',
+          subtitle:
+            'Presenter at the National Seminar on Research & Community Service themed "AI & Information Technology as Senses, Intelligent Machines, and Future Connections."',
+          credentialCode: 'SENASIF-X-2026',
+          category: 'Publication & Speaker',
+        },
+        {
+          id: 'cert-huawei-ai',
+          issuer: 'Huawei ICT Academy',
+          date: 'December 2025',
+          title: 'Overview of AI',
+          subtitle:
+            'Completed the official coursework and certification exam for "Overview of AI" at Huawei ICT Academy.',
+          credentialCode: 'HUAWEI-ICT-AI-2025',
+          category: 'Technical Certification',
+        },
+      ],
+    },
+    contactSection: {
+      kicker: "04. Let's Collaborate",
+      heading: 'Build Your Next Digital Product With Me',
+      descriptionPrefix: 'Open to professional opportunities as a ',
+      roleOne: 'Fullstack Developer',
+      roleTwo: 'Frontend / Backend Web Developer',
+      descriptionMiddle: ', and ',
+      descriptionSuffix: 'freelance web application projects.',
+      emailLabel: 'Email',
+      copyEmailBtn: 'Copy Email',
+      copiedBtn: 'Copied',
+      copiedToast: 'Email copied!',
+      phoneLabel: 'WhatsApp / Phone',
+      linkedinLabel: 'LinkedIn',
+      githubLabel: 'GitHub',
+      location: 'Malang Regency, East Java, Indonesia',
+      copyrightSuffix: 'All rights reserved.',
+      backToTop: 'Back to Top',
+    },
+    modal: {
+      closeLabel: 'Close preview',
+      closeBtn: 'Close Preview',
+      certHeader: 'Certificate & Recognition',
+      awardedTo: 'Awarded to',
+    },
+  },
+  id: {
+    navItems: [
+      { id: 'profile', label: 'Profil', href: '#profile' },
+      { id: 'experience', label: 'Pengalaman', href: '#experience' },
+      { id: 'projects', label: 'Project', href: '#projects' },
+      { id: 'skills-achievements', label: 'Keahlian & Prestasi', href: '#skills-achievements' },
+      { id: 'collaborate', label: 'Mari Berkolaborasi', href: '#collaborate' },
+    ],
+    hero: {
+      name: 'Achmad Syahfrian Arrafi',
+      role: 'Fullstack Developer & Informatic Systems',
+      location: 'Kab. Malang, Jawa Timur',
+      tagline:
+        'Menggabungkan arsitektur web modern, pengelolaan basis data yang presisi, serta integrasi sistem cerdas berbasis AI.',
+      viewProjectsCta: 'Lihat Project',
+      contactCta: 'Hubungi Saya',
+      uploadPhoto: 'Gunakan Foto 3D Sendiri',
+      changePhoto: 'Ganti Foto 3D',
+      resetPhoto: 'Reset',
+      modernPrefix: 'A Modern',
+      kineticRoles: [
+        { ghost: 'AI ENGINEER', main: 'FULLSTACK DEV' },
+        { ghost: 'NEXT.JS & LARAVEL', main: 'WEB ARCHITECT' },
+        { ghost: 'INFORMATIC SYSTEMS', main: 'RAG AI BUILDER' },
+      ],
+      statsHeading: 'Akademik & Rekayasa',
+      statsDegree: 'S1 Sistem Informasi · UNMER Malang',
+      statsRolesLabel: 'Pengalaman Industri',
+      statsProjectsLabel: 'Project Utama',
+      aboutLabel: 'Tentang Saya',
+      aboutHeading: 'Membangun Solusi Web Fullstack yang Skalabel & Presisi',
+      aboutText:
+        'Fresh graduate lulusan S1 Sistem Informasi Universitas Merdeka Malang (IPK 3.74/4.00). Memiliki pengalaman dalam pengembangan aplikasi berbasis web, pengelolaan basis data, dan proses pengembangan perangkat lunak, serta wawasan tambahan tentang AI dan konten digital. Adaptif, teliti, kreatif, memiliki kemampuan berpikir analitis, dan siap berkontribusi secara profesional.',
+      aboutPillars: ['Adaptif & Analitis', 'Pengembangan Web & Basis Data', 'AI & Konten Digital'],
+      educationSubtitle: 'Latar Belakang Akademik',
+      educationHeading: 'Pendidikan',
+      education: [
+        {
+          id: 'unmer',
+          institution: 'Universitas Merdeka Malang',
+          degree: 'S1 Sistem Informasi',
+          gpa: 'IPK: 3.74/4.00',
+          period: '2022 – 2026',
+          location: 'Malang, Jawa Timur',
+        },
+        {
+          id: 'smkn5',
+          institution: 'SMK Negeri 5 Malang',
+          degree: 'Jurusan Rekayasa Perangkat Lunak',
+          period: '2019 – 2022',
+          location: 'Malang, Jawa Timur',
+        },
+      ],
+    },
+    experienceSection: {
+      kicker: '01. Rekam Jejak',
+      heading: 'Pengalaman Kerja & Magang',
+      subtitle:
+        'Kontribusi langsung dalam pengembangan aplikasi web modern, integrasi AI, manajemen basis data, hingga infrastruktur Docker & CI/CD.',
+      filters: [
+        { id: 'all', label: 'Semua Pengalaman' },
+        { id: 'fullstack', label: 'Fullstack Web' },
+        { id: 'creative-ai', label: 'AI & Kreatif' },
+        { id: 'devops', label: 'Docker & CI/CD' },
+      ],
+      showDetails: 'Lihat Detail',
+      hideDetails: 'Sembunyikan Detail',
+      items: [
+        {
+          id: 'karya-babatan',
+          company: 'CV Karya Babatan',
+          role: 'Freelance Fullstack Developer',
+          period: 'April 2026 – Juli 2026',
+          location: 'Malang, Jawa Timur',
+          category: 'fullstack',
+          highlights: [
+            'Merancang dan mengembangkan aplikasi website menggunakan Next.js, Supabase, dan PostgreSQL untuk meningkatkan media informasi digital perusahaan.',
+            'Menerapkan fitur chatbot sebagai asisten digital real-time bagi pengunjung website.',
+            'Membuat Custom CMS (Content Management System) untuk pengelolaan konten website.',
+            'Mengintegrasikan sistem chatbot menggunakan metode RAG (Retrieval-Augmented Generation) agar jawaban AI relevan berdasarkan dokumen perusahaan serta mengurangi risiko halusinasi.',
+          ],
+          tags: ['Next.js', 'Supabase', 'PostgreSQL', 'Custom CMS', 'RAG AI'],
+        },
+        {
+          id: 'avatara',
+          company: 'PT. Avatara Generasi Istimewa',
+          role: 'Magang Konten Kreatif & Livestreaming Assistant',
+          period: 'Mei 2025 – Des 2025',
+          location: 'Malang, Jawa Timur',
+          category: 'creative-ai',
+          highlights: [
+            'Mengoperasikan dan mengelola sesi livestream faceswap & rotator berbasis AI di TikTok pada berbagai akun afiliasi (F&B, kecantikan, elektronik) menggunakan AvataraLabs, termasuk pemantauan performa real-time dan pengaturan kamera.',
+            'Menyusun naskah konten dan alur cerita AI menggunakan AvataraLabs serta menghasilkan aset video dan audio untuk akun afiliasi TikTok.',
+            'Membuat konten AI dari aset gambar menggunakan Symphony AI, mengisi suara naskah dengan AI audio generator, dan mengedit video di CapCut.',
+            'Melakukan riset ide dan strategi konten untuk akun afiliasi (3C & Elektronik, Makanan & Minuman, Fashion).',
+          ],
+          tags: ['AvataraLabs', 'Symphony AI', 'CapCut', 'AI Livestream', 'Content Strategy'],
+        },
+        {
+          id: 'ptim-unmer',
+          company: 'Pusat Teknologi Informasi dan Multimedia UNMER',
+          role: 'Magang Pengembangan Web',
+          period: 'Okt 2024 – Jan 2025',
+          location: 'Malang, Jawa Timur',
+          category: 'devops',
+          highlights: [
+            'Membangun aplikasi web CRUD full-stack menggunakan Laravel 11 dan PostgreSQL dengan integrasi Ajax dan DataTables dalam lingkungan Docker.',
+            'Memigrasikan aplikasi XAMPP lokal ke infrastruktur berbasis Docker untuk meningkatkan efisiensi pengembangan dan konsistensi lingkungan.',
+            'Mengimplementasikan autentikasi berbasis peran (role-based) menggunakan Laravel Breeze dengan alur login/registrasi terpisah untuk admin dan pengguna umum.',
+            'Mengonfigurasi pipeline deployment CI/CD menggunakan GitLab serta mempelajari alur kerja dasar DevOps & DevSecOps.',
+          ],
+          tags: ['Laravel 11', 'PostgreSQL', 'Docker', 'Ajax & DataTables', 'GitLab CI/CD'],
+        },
+        {
+          id: 'fti-unmer',
+          company: 'Fakultas Teknologi Informasi UNMER',
+          role: 'Magang Pengembangan Web',
+          period: 'Maret 2024 – Agustus 2024',
+          location: 'Malang, Jawa Timur',
+          category: 'fullstack',
+          highlights: [
+            'Memigrasikan situs web resmi Fakultas Teknologi Informasi dari WordPress ke Next.js modern sebagai anggota tim frontend untuk meningkatkan performa dan skalabilitas.',
+            'Mengembangkan dan menata komponen UI utama (Navbar, Header, Footer, dan bagian beranda) menggunakan Next.js dan CSS.',
+            'Berkolaborasi dengan tim frontend dan backend menggunakan Git untuk pembagian tugas dan code review.',
+          ],
+          tags: ['Next.js', 'CSS', 'UI Redesign', 'Git Collaboration'],
+        },
+      ],
+    },
+    projectsSection: {
+      kicker: '02. Karya Pilihan',
+      heading: 'Project Unggulan',
+      subtitle:
+        'Klik gambar preview untuk memperbesar tampilan antarmuka dan detail arsitektur sistem pada Lightbox.',
+      expandPreview: 'Perbesar Preview',
+      detailsBtn: 'Detail',
+      items: [
+        {
+          id: 'proj-karya-babatan',
+          title: 'Company Profile, Custom CMS & RAG AI Chatbot',
+          client: 'CV Karya Babatan',
+          category: 'Fullstack Web & RAG AI',
+          description:
+            'Platform informasi digital perusahaan yang dilengkapi Custom CMS untuk manajemen konten mandiri serta asisten virtual AI berbasis metode RAG yang menjawab pertanyaan pengunjung secara real-time berdasarkan dokumen resmi perusahaan.',
+          image: '/src/assets/images/project_cms_rag_1796283968654.jpg',
+          techStack: ['Next.js', 'Supabase', 'PostgreSQL', 'RAG AI'],
+        },
+        {
+          id: 'proj-sistem-manajemen',
+          title: 'Sistem Manajemen Data Terpadu',
+          client: 'PTIM UNMER Malang',
+          category: 'Fullstack CRUD & DevOps',
+          description:
+            'Aplikasi web CRUD full-stack dengan manajemen data real-time menggunakan Ajax & DataTables, sistem autentikasi multi-role (Admin & User), kontainerisasi Docker, serta otomasi CI/CD melalui GitLab.',
+          image: '/src/assets/images/project_crud_laravel_1796283969619.jpg',
+          techStack: ['Laravel 11', 'PostgreSQL', 'Docker', 'GitLab CI/CD', 'Ajax'],
+        },
+        {
+          id: 'proj-portal-fti',
+          title: 'Revamp Portal Web Resmi',
+          client: 'Fakultas Teknologi Informasi UNMER',
+          category: 'Frontend Migration & UI',
+          description:
+            'Proyek migrasi portal resmi fakultas dari WordPress ke Next.js modern dengan perancangan ulang antarmuka (Navbar, Header, Footer, Beranda) agar lebih cepat, responsif, dan mudah dipelihara.',
+          image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          techStack: ['Next.js', 'CSS', 'Git'],
+        },
+      ],
+    },
+    skillsSection: {
+      kicker: '03. Kompetensi & Pencapaian',
+      heading: 'Keahlian & Prestasi',
+      techTitle: 'Keahlian Teknis',
+      techSubtitle: 'Bahasa pemrograman, framework, dan sistem basis data',
+      toolsTitle: 'Tools & Platform',
+      toolsSubtitle: 'Perangkat pengembangan, desain antarmuka, dan produksi media',
+      certsTitle: 'Sertifikasi & Prestasi',
+      certsSubtitle: 'Klik kartu sertifikat untuk melihat pratinjau ukuran penuh.',
+      certsCountSuffix: 'Sertifikat & Seminar',
+      certBadgeLabel: 'Sertifikat Resmi',
+      certPreviewBtn: 'Preview',
+      certificates: [
+        {
+          id: 'cert-unmer-career',
+          issuer: 'Unmer Career Center',
+          date: 'September 2026',
+          title: 'Seminar Softskill Personal Branding',
+          subtitle:
+            'Peserta Seminar Softskill "Berani Bermimpi, Berani Mendunia: Enhance Personal Branding."',
+          credentialCode: 'UCC-PB-2026-09',
+          category: 'Seminar & Softskill',
+        },
+        {
+          id: 'cert-fti-talent',
+          issuer: 'FTI Talent Upgrade 2026',
+          date: 'Agustus 2026',
+          title: 'Soft Skills, Industrial Class & Career Counseling',
+          subtitle:
+            'Pelatihan Soft Skills, Industrial Class, & Career Counseling Fakultas Teknologi Informasi.',
+          credentialCode: 'FTI-TU-2026-08',
+          category: 'Pelatihan Industri',
+        },
+        {
+          id: 'cert-senasif-10',
+          issuer: 'SENASIF 10',
+          date: 'Agustus 2026',
+          title: 'Pemakalah Seminar Nasional',
+          subtitle:
+            'Pemakalah Seminar Nasional Hasil Penelitian dan Pengabdian Kepada Masyarakat bertema "AI & Teknologi Informasi Sebagai Indra, Mesin Cerdas, dan Koneksi Masa Depan".',
+          credentialCode: 'SENASIF-X-2026',
+          category: 'Publikasi & Pemakalah',
+        },
+        {
+          id: 'cert-huawei-ai',
+          issuer: 'Huawei ICT Academy',
+          date: 'Desember 2025',
+          title: 'Overview of AI',
+          subtitle:
+            'Peserta studi dan ujian kursus resmi "Overview of AI" pada program Huawei ICT Academy.',
+          credentialCode: 'HUAWEI-ICT-AI-2025',
+          category: 'Sertifikasi Teknis',
+        },
+      ],
+    },
+    contactSection: {
+      kicker: '04. Mari Berkolaborasi',
+      heading: 'Bangun Produk Digital Bersama Saya',
+      descriptionPrefix: 'Terbuka untuk peluang kerja profesional sebagai ',
+      roleOne: 'Fullstack Developer',
+      roleTwo: 'Frontend / Backend Web Developer',
+      descriptionMiddle: ', maupun kolaborasi ',
+      descriptionSuffix: 'proyek freelance pengembangan aplikasi web.',
+      emailLabel: 'Email',
+      copyEmailBtn: 'Copy Email',
+      copiedBtn: 'Disalin',
+      copiedToast: 'Email disalin!',
+      phoneLabel: 'WhatsApp / Telepon',
+      linkedinLabel: 'LinkedIn',
+      githubLabel: 'GitHub',
+      location: 'Kab. Malang, Jawa Timur',
+      copyrightSuffix: 'Seluruh hak cipta dilindungi.',
+      backToTop: 'Kembali ke Atas',
+    },
+    modal: {
+      closeLabel: 'Tutup preview',
+      closeBtn: 'Tutup Preview',
+      certHeader: 'Sertifikat & Penghargaan',
+      awardedTo: 'Diberikan kepada',
+    },
+  },
+};
