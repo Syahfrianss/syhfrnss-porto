@@ -319,18 +319,18 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'A digital corporate information platform equipped with a Custom CMS for autonomous content management and a RAG-based AI virtual assistant that answers visitor questions in real time grounded in official company documents.',
           image: '/src/assets/images/project_cms_rag_1796283968654.jpg',
-          githubUrl: 'https://github.com/Syahfrianss/karya-babatan-cms-chatbot',
+          githubUrl: 'https://github.com/Syahfrianss/kyb-company-profile',
           techStack: ['Next.js', 'Supabase', 'PostgreSQL', 'Chatbot'],
         },
         {
           id: 'proj-sistem-manajemen',
           title: 'Integrated Data Management System',
           client: '',
-          category: 'Fullstack CRUD & DevOps',
+          category: 'Backend Web',
           description:
             'A full-stack CRUD web application featuring real-time data operations via Ajax & DataTables, multi-role authentication (Admin & User), Docker containerization, and automated CI/CD pipelines through GitLab.',
           image: '/src/assets/images/project_crud_laravel_1796283969619.jpg',
-          githubUrl: 'https://github.com/Syahfrianss/integrated-data-management-laravel',
+          githubUrl: 'https://github.com/Syahfrianss/project-crud',
           techStack: ['Laravel 11', 'PostgreSQL', 'Docker', 'GitLab CI/CD', 'Ajax'],
         },
         {
@@ -341,7 +341,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'web-based payroll management system designed to streamline employee salary processing, featuring secure authentication, role-based access, and comprehensive reporting tools.',
           image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
-          githubUrl: 'https://github.com/Syahfrianss/employee-payroll-ci3',
+          githubUrl: 'https://github.com/Syahfrianss/ci-penggajian-web',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
         {
@@ -352,7 +352,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'web-based public complaint management system that allows citizens to submit grievances, track their status, and receive timely responses from relevant authorities, enhancing transparency and civic engagement.',
           image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
-          githubUrl: 'https://github.com/Syahfrianss/public-complaint-ci3',
+          githubUrl: 'https://github.com/Syahfrianss/ci-pengaduan-masyarakat',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
       ],
@@ -594,18 +594,18 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'Platform informasi digital perusahaan yang dilengkapi Custom CMS untuk manajemen konten mandiri serta asisten virtual AI berbasis metode RAG yang menjawab pertanyaan pengunjung secara real-time berdasarkan dokumen resmi perusahaan.',
           image: '/src/assets/images/project_cms_rag_1796283968654.jpg',
-          githubUrl: 'https://github.com/Syahfrianss/karya-babatan-cms-chatbot',
+          githubUrl: 'https://github.com/Syahfrianss/kyb-company-profile',
           techStack: ['Next.js', 'Supabase', 'PostgreSQL', 'Chatbot'],
         },
         {
           id: 'proj-sistem-manajemen',
           title: 'Sistem Manajemen Data Terpadu',
-          client: 'PTIM UNMER Malang',
-          category: 'Fullstack CRUD & DevOps',
+          client: '',
+          category: 'Backend Web',
           description:
             'Aplikasi web CRUD full-stack dengan manajemen data real-time menggunakan Ajax & DataTables, sistem autentikasi multi-role (Admin & User), kontainerisasi Docker, serta otomasi CI/CD melalui GitLab.',
           image: '/src/assets/images/project_crud_laravel_1796283969619.jpg',
-          githubUrl: 'https://github.com/Syahfrianss/integrated-data-management-laravel',
+          githubUrl: 'https://github.com/Syahfrianss/project-crud',
           techStack: ['Laravel 11', 'PostgreSQL', 'Docker', 'GitLab CI/CD', 'Ajax'],
         },
         {
@@ -616,7 +616,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'Aplikasi penggjaian berbasis web untuk manajemen data karyawan, perhitungan gaji, dan laporan penggajian secara real-time.',
           image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
-          githubUrl: 'https://github.com/Syahfrianss/employee-payroll-ci3',
+          githubUrl: 'https://github.com/Syahfrianss/ci-penggajian-web',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
         {
@@ -627,7 +627,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'Aplikasi pengaduan berbasis web untuk manajemen data pengaduan masyarakat, pelacakan status pengaduan, dan laporan pengaduan secara real-time.',
           image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
-          githubUrl: 'https://github.com/Syahfrianss/public-complaint-ci3',
+          githubUrl: 'https://github.com/Syahfrianss/ci-pengaduan-masyarakat',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
       ],
