@@ -67,7 +67,7 @@ export default function Navbar({
     <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4">
       <nav
         aria-label={language === 'en' ? 'Main Navigation' : 'Navigasi Utama'}
-        className={`max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-4 lg:gap-8 transition-all duration-300 ${
+        className={`max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-4 lg:gap-6 transition-all duration-300 ${
           scrolled
             ? 'bg-white/85 dark:bg-[#0b0718]/85 backdrop-blur-xl border border-purple-200/70 dark:border-white/15 shadow-[0_12px_36px_-10px_rgba(76,29,149,0.16)] dark:shadow-[0_12px_40px_-10px_rgba(0,0,0,0.85)]'
             : 'bg-white/65 dark:bg-white/[0.04] backdrop-blur-xl border border-purple-200/60 dark:border-white/10'
@@ -80,13 +80,13 @@ export default function Navbar({
             e.preventDefault();
             handleNavClick('profile');
           }}
-          className="font-display text-base sm:text-lg font-bold tracking-wider text-slate-900 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-500 rounded-md"
+          className="justify-self-start font-display text-base sm:text-lg font-bold tracking-wider text-slate-900 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-500 rounded-md"
         >
           ARRAFI<span className="text-purple-600 dark:text-purple-400">.</span>
         </a>
 
-        {/* Zone 2: Primary Navigation Links (1-4 in Exact Order) */}
-        <div className="hidden md:flex items-center gap-5 lg:gap-7">
+        {/* Zone 2: Primary Navigation Links (Centered) */}
+        <div className="hidden md:flex items-center justify-center justify-self-center gap-5 lg:gap-7">
           {middleNavItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -116,7 +116,7 @@ export default function Navbar({
         </div>
 
         {/* Zone 3: Language Switcher + Light/Dark Toggle + Primary CTA + Mobile Menu */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0 justify-self-end">
           {/* Language Toggle (EN / ID) */}
           <button
             type="button"

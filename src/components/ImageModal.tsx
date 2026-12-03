@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Award, Calendar, ExternalLink, Layers, ShieldCheck, X } from 'lucide-react';
+import { Award, Calendar, ExternalLink, Github, Layers, ShieldCheck, X } from 'lucide-react';
 import {
   PORTFOLIO_CONTENT,
   type CertificateItem,
@@ -20,7 +20,12 @@ interface ImageModalProps {
 }
 
 export default function ImageModal({ language, payload, onClose }: ImageModalProps) {
-  const { hero, modal } = PORTFOLIO_CONTENT[language];
+  const { modal } = PORTFOLIO_CONTENT[language];
+  const [certImgFailed, setCertImgFailed] = useState(false);
+
+  useEffect(() => {
+    setCertImgFailed(false);
+  }, [payload]);
 
   useEffect(() => {
     if (!payload) return;
@@ -79,8 +84,12 @@ export default function ImageModal({ language, payload, onClose }: ImageModalPro
                 <div className="p-6 sm:p-8">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-purple-700 dark:text-purple-300 mb-2">
                     <span className="font-medium">{payload.item.category}</span>
-                    <span aria-hidden="true" className="text-slate-400 dark:text-slate-500">·</span>
-                    <span className="text-slate-600 dark:text-slate-300">{payload.item.client}</span>
+                    {payload.item.client.trim() && (
+                      <>
+                        <span aria-hidden="true" className="text-slate-400 dark:text-slate-500">·</span>
+                        <span className="text-slate-600 dark:text-slate-300">{payload.item.client}</span>
+                      </>
+                    )}
                   </div>
 
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
@@ -104,53 +113,71 @@ export default function ImageModal({ language, payload, onClose }: ImageModalPro
                       ))}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={onClose}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 dark:bg-white/[0.08] dark:hover:bg-purple-600/35 border border-purple-600 dark:border-white/15 text-xs font-medium text-white transition-colors cursor-pointer"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>{modal.closeBtn}</span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={payload.item.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-xs font-semibold text-white shadow-[0_8px_24px_-6px_rgba(124,58,237,0.5)] transition-colors"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        <span>{modal.githubRepoBtn}</span>
+                        <ExternalLink className="w-3 h-3 opacity-85" />
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={onClose}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 dark:bg-white/[0.08] dark:hover:bg-white/[0.15] border border-purple-200 dark:border-white/15 text-xs font-medium text-slate-800 dark:text-white transition-colors cursor-pointer"
+                      >
+                        <span>{modal.closeBtn}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="p-6 sm:p-10">
-                {/* Enlarged Luxury Certificate Plate */}
-                <div className="relative rounded-2xl p-6 sm:p-10 bg-gradient-to-br from-[#f6f1ff] via-[#eee5fc] to-[#e4d6fb] dark:from-[#140d29] dark:via-[#0c081a] dark:to-[#080512] border border-purple-300 dark:border-purple-400/35 overflow-hidden shadow-inner">
-                  {/* Subtle Corner Ornaments */}
-                  <div className="pointer-events-none absolute top-0 right-0 w-64 h-64 rounded-full bg-purple-400/20 dark:bg-purple-600/15 blur-3xl" />
-                  <div className="pointer-events-none absolute bottom-0 left-0 w-64 h-64 rounded-full bg-indigo-400/15 dark:bg-indigo-600/10 blur-3xl" />
-                  <div className="pointer-events-none absolute inset-3 rounded-xl border border-purple-400/35 dark:border-purple-300/15" />
-
-                  <div className="relative z-10 flex flex-col items-center text-center">
-                    <div className="w-14 h-14 rounded-2xl bg-white/90 dark:bg-purple-500/20 border border-purple-300 dark:border-purple-400/40 flex items-center justify-center text-purple-700 dark:text-purple-300 mb-4">
-                      <Award className="w-7 h-7" />
+              <div>
+                {/* Full-size Certificate Image Container */}
+                <div className="relative bg-purple-50/70 dark:bg-[#080512] border-b border-purple-200/70 dark:border-white/10 p-4 sm:p-6 flex items-center justify-center">
+                  {!certImgFailed ? (
+                    <img
+                      src={payload.item.image}
+                      alt={`${payload.item.issuer} - ${payload.item.title}`}
+                      referrerPolicy="no-referrer"
+                      onError={() => setCertImgFailed(true)}
+                      className="w-full max-h-[58vh] object-contain rounded-xl shadow-lg"
+                    />
+                  ) : (
+                    <div className="aspect-[4/3] w-full max-w-xl rounded-2xl bg-gradient-to-br from-[#f6f1ff] to-[#e4d6fb] dark:from-[#140d29] dark:to-[#080512] border border-purple-300 dark:border-purple-400/35 flex flex-col items-center justify-center p-8 text-center">
+                      <Award className="w-10 h-10 text-purple-600 dark:text-purple-300 mb-3" />
+                      <p className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                        {payload.item.issuer}
+                      </p>
+                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                        {payload.item.title}
+                      </p>
                     </div>
+                  )}
+                </div>
 
-                    <p className="text-xs font-medium tracking-[0.22em] uppercase text-purple-700 dark:text-purple-300">
-                      {modal.certHeader}
-                    </p>
-                    <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                      {payload.item.issuer}
-                    </h3>
+                <div className="p-6 sm:p-8">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-purple-700 dark:text-purple-300 mb-2">
+                    <span className="font-medium">{payload.item.category}</span>
+                    <span aria-hidden="true" className="text-slate-400 dark:text-slate-500">·</span>
+                    <span className="text-slate-600 dark:text-slate-300">{payload.item.issuer}</span>
+                  </div>
 
-                    <div className="my-5 h-px w-24 bg-gradient-to-r from-transparent via-purple-500/60 to-transparent" />
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight">
+                    {payload.item.title}
+                  </h3>
 
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{modal.awardedTo}</p>
-                    <p className="mt-1 font-display text-xl sm:text-2xl font-semibold text-purple-900 dark:text-purple-100">
-                      {hero.name}
-                    </p>
+                  <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {payload.item.subtitle}
+                  </p>
 
-                    <h4 className="mt-5 font-display text-lg sm:text-xl font-semibold text-slate-900 dark:text-white max-w-xl">
-                      {payload.item.title}
-                    </h4>
-                    <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                      {payload.item.subtitle}
-                    </p>
-
-                    <div className="mt-8 w-full max-w-lg pt-5 border-t border-purple-300/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-300">
+                  <div className="mt-6 pt-5 border-t border-purple-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-300">
+                    <div className="flex flex-wrap items-center gap-4">
                       <div className="flex items-center gap-2">
                         <Calendar className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                         <span>{payload.item.date}</span>
@@ -160,6 +187,14 @@ export default function ImageModal({ language, payload, onClose }: ImageModalPro
                         <span>{payload.item.credentialCode}</span>
                       </div>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 dark:bg-white/[0.08] dark:hover:bg-purple-600/35 border border-purple-600 dark:border-white/15 text-xs font-medium text-white transition-colors cursor-pointer"
+                    >
+                      <span>{modal.closeBtn}</span>
+                    </button>
                   </div>
                 </div>
               </div>

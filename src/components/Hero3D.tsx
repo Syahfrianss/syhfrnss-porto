@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { ArrowDownRight, GraduationCap, Mail, MapPin, Upload } from 'lucide-react';
+import { ArrowDownRight, GraduationCap, Mail, MapPin } from 'lucide-react';
 import { HERO_IMAGE_PATH, PORTFOLIO_CONTENT, type Language } from '../data/portfolio';
 import Gsap3DCard from './Gsap3DCard';
 import GsapRevealText from './GsapRevealText';
@@ -16,8 +16,6 @@ export default function Hero3D({ language }: Hero3DProps) {
   const heroCopyRef = useRef<HTMLDivElement>(null);
   const kineticRef = useRef<HTMLDivElement>(null);
   const backdropTextRef = useRef<HTMLDivElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [customCharacterUrl, setCustomCharacterUrl] = useState<string | null>(null);
   const [roleIndex, setRoleIndex] = useState(0);
   const hasAnimatedKineticMount = useRef(false);
 
@@ -208,21 +206,6 @@ export default function Hero3D({ language }: Hero3DProps) {
     return () => ctx.revert();
   }, [language]);
 
-  useEffect(() => {
-    return () => {
-      if (customCharacterUrl) {
-        URL.revokeObjectURL(customCharacterUrl);
-      }
-    };
-  }, [customCharacterUrl]);
-
-  const handleUploadChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    setCustomCharacterUrl(url);
-  };
-
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -230,7 +213,6 @@ export default function Hero3D({ language }: Hero3DProps) {
     }
   };
 
-  const activeCharacterSrc = customCharacterUrl ?? HERO_IMAGE_PATH;
   const activeKinetic = hero.kineticRoles[roleIndex];
 
   return (
@@ -326,48 +308,19 @@ export default function Hero3D({ language }: Hero3DProps) {
                 className="relative flex items-center justify-center w-full"
               >
                 <img
-                  src={activeCharacterSrc}
+                  src={HERO_IMAGE_PATH}
                   alt={`3D Character of ${hero.name}`}
                   referrerPolicy="no-referrer"
                   className="w-full max-w-[250px] sm:max-w-[310px] lg:max-w-[350px] xl:max-w-[390px] max-h-[46vh] lg:max-h-[54vh] h-auto object-contain select-none pointer-events-none [mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)] drop-shadow-[0_18px_36px_rgba(109,40,217,0.22)] dark:drop-shadow-[0_0_40px_rgba(168,85,247,0.4)]"
                 />
               </motion.div>
             </motion.div>
-
-            {/* Subtle Custom 3D Avatar Photo Switcher */}
-            <div className="relative z-20 mt-1 flex items-center gap-3">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleUploadChange}
-                className="hidden"
-                aria-label={hero.uploadPhoto}
-              />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/75 hover:bg-purple-100/80 dark:bg-white/[0.05] dark:hover:bg-purple-500/20 border border-purple-200/80 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300 hover:text-purple-950 dark:hover:text-white backdrop-blur-md transition-colors cursor-pointer"
-              >
-                <Upload className="w-3.5 h-3.5 text-purple-600 dark:text-purple-300" />
-                <span>{customCharacterUrl ? hero.changePhoto : hero.uploadPhoto}</span>
-              </button>
-              {customCharacterUrl && (
-                <button
-                  type="button"
-                  onClick={() => setCustomCharacterUrl(null)}
-                  className="text-xs text-purple-700 dark:text-purple-300 hover:text-purple-950 dark:hover:text-white underline underline-offset-4 cursor-pointer"
-                >
-                  {hero.resetPhoto}
-                </button>
-              )}
-            </div>
           </div>
 
-          {/* Right Column: GSAP Kinetic Role Text Animation + Glass Highlight Card */}
+          {/* Right Column: GSAP Kinetic Role Text Animation */}
           <div className="order-3 text-center lg:text-right flex flex-col items-center lg:items-end min-w-0">
             {/* GSAP Animated Cycling Layered Role Text */}
-            <div className="relative select-none mb-5 w-full flex flex-col items-center lg:items-end">
+            <div className="relative select-none w-full flex flex-col items-center lg:items-end">
               <p className="font-display text-base sm:text-lg text-purple-700 dark:text-purple-300/95 font-medium mb-1">
                 {hero.modernPrefix}
               </p>
@@ -402,40 +355,6 @@ export default function Hero3D({ language }: Hero3DProps) {
                 </div>
               </div>
             </div>
-
-            <Gsap3DCard
-              immediateReveal
-              revealDelay={0.25}
-              maxTilt={7}
-              hoverScale={1.02}
-              hoverLift={-5}
-              className="glass-card glass-spotlight rounded-2xl p-5 space-y-3.5 w-full max-w-[290px] text-left"
-            >
-              <div className="relative z-10">
-                <p className="text-xs font-medium text-purple-700 dark:text-purple-300">
-                  {hero.statsHeading}
-                </p>
-                <p className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
-                  3.74 <span className="text-sm font-normal text-slate-500 dark:text-slate-400">/ 4.00</span>
-                </p>
-                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
-                  {hero.statsDegree}
-                </p>
-              </div>
-
-              <div className="relative z-10 h-px bg-purple-200/70 dark:bg-white/10" />
-
-              <div className="relative z-10 grid grid-cols-2 gap-4">
-                <div>
-                  <p className="font-display text-lg font-bold text-slate-900 dark:text-white tabular-nums">4</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{hero.statsRolesLabel}</p>
-                </div>
-                <div>
-                  <p className="font-display text-lg font-bold text-purple-700 dark:text-purple-300 tabular-nums">3+</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{hero.statsProjectsLabel}</p>
-                </div>
-              </div>
-            </Gsap3DCard>
           </div>
         </div>
       </div>

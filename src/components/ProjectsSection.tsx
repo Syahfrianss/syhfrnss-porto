@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Layers, Maximize2 } from 'lucide-react';
+import { ArrowUpRight, Github, Layers, Maximize2 } from 'lucide-react';
 import { PORTFOLIO_CONTENT, type Language, type ProjectItem } from '../data/portfolio';
 import Gsap3DCard from './Gsap3DCard';
 import GsapRevealText from './GsapRevealText';
@@ -99,8 +99,12 @@ export default function ProjectsSection({ language, onSelectProject }: ProjectsS
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-purple-700 dark:text-purple-300 mb-2">
                     <span className="font-medium">{project.category}</span>
-                    <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">·</span>
-                    <span className="text-slate-500 dark:text-slate-400">{project.client}</span>
+                    {project.client.trim() && (
+                      <>
+                        <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">·</span>
+                        <span className="text-slate-500 dark:text-slate-400">{project.client}</span>
+                      </>
+                    )}
                   </div>
 
                   <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug text-balance">
@@ -124,14 +128,27 @@ export default function ProjectsSection({ language, onSelectProject }: ProjectsS
                     ))}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-white hover:text-purple-700 dark:hover:text-purple-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    <span>{projectsSection.detailsBtn}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${projectsSection.githubBtn}: ${project.title}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-600 dark:bg-white/[0.06] dark:hover:bg-purple-600 border border-purple-200/80 dark:border-white/15 hover:border-purple-500 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:text-white transition-all whitespace-nowrap shrink-0"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      <span>{projectsSection.githubBtn}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-white hover:text-purple-700 dark:hover:text-purple-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      <span>{projectsSection.detailsBtn}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </Gsap3DCard>

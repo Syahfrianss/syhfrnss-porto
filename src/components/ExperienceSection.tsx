@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { Briefcase, ChevronDown, ChevronUp } from 'lucide-react';
-import { PORTFOLIO_CONTENT, type ExperienceItem, type Language } from '../data/portfolio';
+import { PORTFOLIO_CONTENT, type Language } from '../data/portfolio';
 import Gsap3DCard from './Gsap3DCard';
 import GsapRevealText from './GsapRevealText';
-
-type FilterType = 'all' | ExperienceItem['category'];
 
 interface ExperienceSectionProps {
   language: Language;
@@ -12,70 +10,30 @@ interface ExperienceSectionProps {
 
 export default function ExperienceSection({ language }: ExperienceSectionProps) {
   const { experienceSection } = PORTFOLIO_CONTENT[language];
-  const [filter, setFilter] = useState<FilterType>('all');
   const [expandedId, setExpandedId] = useState<string>(experienceSection.items[0].id);
-
-  const visibleExperiences =
-    filter === 'all'
-      ? experienceSection.items
-      : experienceSection.items.filter((item) => item.category === filter);
 
   return (
     <section
       id="experience"
       className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto"
     >
-      {/* Section Header + Filter Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
+      {/* Section Header */}
+      <div className="mb-10">
+        {experienceSection.kicker.trim() && (
           <p className="text-xs font-medium tracking-[0.2em] uppercase text-purple-700 dark:text-purple-300">
             {experienceSection.kicker}
           </p>
-          <GsapRevealText
-            as="h2"
-            text={experienceSection.heading}
-            className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white text-balance"
-          />
+        )}
+        <GsapRevealText
+          as="h2"
+          text={experienceSection.heading}
+          className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white text-balance"
+        />
+        {experienceSection.subtitle.trim() && (
           <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl">
             {experienceSection.subtitle}
           </p>
-        </div>
-
-        {/* Interactive Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter experience"
-          className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white/75 dark:bg-white/[0.03] border border-purple-200/70 dark:border-white/10 backdrop-blur-xl self-start"
-        >
-          {experienceSection.filters.map((opt) => {
-            const active = filter === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setFilter(opt.id);
-                  const nextList =
-                    opt.id === 'all'
-                      ? experienceSection.items
-                      : experienceSection.items.filter((e) => e.category === opt.id);
-                  if (nextList.length > 0) {
-                    setExpandedId(nextList[0].id);
-                  }
-                }}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                  active
-                    ? 'bg-purple-600 text-white shadow-[0_0_20px_rgba(124,58,237,0.35)]'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-purple-900 dark:hover:text-white hover:bg-purple-50 dark:hover:bg-white/[0.06]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
+        )}
       </div>
 
       {/* Interactive Glass Timeline */}
@@ -87,7 +45,7 @@ export default function ExperienceSection({ language }: ExperienceSectionProps) 
         />
 
         <div className="space-y-6">
-          {visibleExperiences.map((exp, idx) => {
+          {experienceSection.items.map((exp, idx) => {
             const isExpanded = expandedId === exp.id;
             return (
               <div key={exp.id} className="relative">
@@ -101,7 +59,6 @@ export default function ExperienceSection({ language }: ExperienceSectionProps) 
 
                 <Gsap3DCard
                   as="article"
-                  immediateReveal={filter !== 'all'}
                   revealDelay={idx * 0.08}
                   maxTilt={4.5}
                   hoverScale={1.008}

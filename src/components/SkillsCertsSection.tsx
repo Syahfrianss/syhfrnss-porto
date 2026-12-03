@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   Award,
   Box,
@@ -54,6 +54,7 @@ export default function SkillsCertsSection({
   onSelectCertificate,
 }: SkillsCertsSectionProps) {
   const { skillsSection } = PORTFOLIO_CONTENT[language];
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const renderTechCard = (item: TechItem) => (
     <Gsap3DCard
@@ -162,66 +163,75 @@ export default function SkillsCertsSection({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {skillsSection.certificates.map((cert, idx) => (
-            <Gsap3DCard
-              as="button"
-              key={cert.id}
-              type="button"
-              revealDelay={idx * 0.07}
-              maxTilt={8.5}
-              hoverScale={1.02}
-              hoverLift={-6}
-              onClick={() => onSelectCertificate(cert)}
-              aria-label={`${skillsSection.certPreviewBtn}: ${cert.issuer} - ${cert.title}`}
-              className="glass-card glass-spotlight rounded-3xl p-4 text-left flex flex-col justify-between group hover:border-purple-400/70 dark:hover:border-purple-400/40 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-purple-500"
-            >
-              {/* Framed Miniature Certificate Preview */}
-              <div className="relative z-10 w-full">
-                <div className="relative aspect-[4/3] w-full rounded-2xl bg-gradient-to-br from-[#f3edff] via-[#ebe2fc] to-[#e2d4fb] dark:from-[#160e2f] dark:via-[#0c081a] dark:to-[#070410] border border-purple-300/70 dark:border-purple-400/25 overflow-hidden p-4 flex flex-col items-center justify-center text-center">
-                  {/* Double Hairline Certificate Frame */}
-                  <div className="pointer-events-none absolute inset-2 rounded-xl border border-purple-400/35 dark:border-purple-300/15" />
-                  <div className="pointer-events-none absolute -top-10 -right-10 w-28 h-28 rounded-full bg-purple-400/25 dark:bg-purple-600/20 blur-2xl" />
+          {skillsSection.certificates.map((cert, idx) => {
+            const imgFailed = failedImages[cert.id];
+            return (
+              <Gsap3DCard
+                as="button"
+                key={cert.id}
+                type="button"
+                revealDelay={idx * 0.07}
+                maxTilt={8.5}
+                hoverScale={1.02}
+                hoverLift={-6}
+                onClick={() => onSelectCertificate(cert)}
+                aria-label={`${skillsSection.certPreviewBtn}: ${cert.issuer} - ${cert.title}`}
+                className="glass-card glass-spotlight rounded-3xl p-4 text-left flex flex-col justify-between group hover:border-purple-400/70 dark:hover:border-purple-400/40 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-purple-500"
+              >
+                {/* Certificate Image Preview */}
+                <div className="relative z-10 w-full">
+                  <div className="relative aspect-[4/3] w-full rounded-2xl bg-slate-900 border border-purple-300/70 dark:border-purple-400/25 overflow-hidden">
+                    {!imgFailed ? (
+                      <img
+                        src={cert.image}
+                        alt={`${cert.issuer} - ${cert.title}`}
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedImages((prev) => ({ ...prev, [cert.id]: true }))
+                        }
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-[#f3edff] via-[#ebe2fc] to-[#e2d4fb] dark:from-[#160e2f] dark:via-[#0c081a] dark:to-[#070410] p-4 flex flex-col items-center justify-center text-center">
+                        <div className="w-9 h-9 rounded-xl bg-white/85 dark:bg-purple-500/20 border border-purple-300 dark:border-purple-400/35 flex items-center justify-center text-purple-700 dark:text-purple-300 mb-2">
+                          <Award className="w-4 h-4" />
+                        </div>
+                        <p className="font-display text-xs font-bold text-slate-900 dark:text-white line-clamp-1">
+                          {cert.issuer}
+                        </p>
+                      </div>
+                    )}
 
-                  <div className="w-9 h-9 rounded-xl bg-white/85 dark:bg-purple-500/20 border border-purple-300 dark:border-purple-400/35 flex items-center justify-center text-purple-700 dark:text-purple-300 mb-2 group-hover:scale-110 transition-transform">
-                    <Award className="w-4 h-4" />
+                    {/* Subtle Contrast Scrim */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+
+                    {/* Hover Zoom Overlay */}
+                    <div className="absolute inset-0 bg-purple-950/45 dark:bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-medium shadow-lg">
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        <span>{skillsSection.certPreviewBtn}</span>
+                      </span>
+                    </div>
                   </div>
 
-                  <p className="text-[10px] tracking-[0.18em] uppercase text-purple-700 dark:text-purple-300/90 font-medium">
-                    {skillsSection.certBadgeLabel}
-                  </p>
-                  <p className="mt-1 font-display text-xs font-bold text-slate-900 dark:text-white line-clamp-1">
-                    {cert.issuer}
-                  </p>
-                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2 leading-snug max-w-[90%]">
-                    {cert.title}
-                  </p>
-
-                  {/* Hover Zoom Overlay */}
-                  <div className="absolute inset-0 bg-purple-950/45 dark:bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-medium shadow-lg">
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      <span>{skillsSection.certPreviewBtn}</span>
-                    </span>
+                  {/* Certificate Metadata */}
+                  <div className="mt-4 px-1">
+                    <div className="flex items-center gap-2 text-xs text-purple-700 dark:text-purple-300">
+                      <span>{cert.date}</span>
+                      <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">·</span>
+                      <span className="text-slate-500 dark:text-slate-400 truncate">{cert.category}</span>
+                    </div>
+                    <h4 className="mt-1.5 font-display text-base font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-200 transition-colors">
+                      {cert.issuer}
+                    </h4>
+                    <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                      {cert.subtitle}
+                    </p>
                   </div>
                 </div>
-
-                {/* Certificate Metadata */}
-                <div className="mt-4 px-1">
-                  <div className="flex items-center gap-2 text-xs text-purple-700 dark:text-purple-300">
-                    <span>{cert.date}</span>
-                    <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">·</span>
-                    <span className="text-slate-500 dark:text-slate-400 truncate">{cert.category}</span>
-                  </div>
-                  <h4 className="mt-1.5 font-display text-base font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-200 transition-colors">
-                    {cert.issuer}
-                  </h4>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
-                    {cert.subtitle}
-                  </p>
-                </div>
-              </div>
-            </Gsap3DCard>
-          ))}
+              </Gsap3DCard>
+            );
+          })}
         </div>
       </div>
     </section>

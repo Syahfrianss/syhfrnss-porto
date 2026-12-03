@@ -33,6 +33,7 @@ export interface ProjectItem {
   category: string;
   description: string;
   image: string;
+  githubUrl: string;
   techStack: string[];
 }
 
@@ -50,6 +51,7 @@ export interface CertificateItem {
   subtitle: string;
   credentialCode: string;
   category: string;
+  image: string;
 }
 
 export interface PortfolioContent {
@@ -61,9 +63,6 @@ export interface PortfolioContent {
     tagline: string;
     viewProjectsCta: string;
     contactCta: string;
-    uploadPhoto: string;
-    changePhoto: string;
-    resetPhoto: string;
     modernPrefix: string;
     kineticRoles: { ghost: string; main: string }[];
     statsHeading: string;
@@ -82,7 +81,6 @@ export interface PortfolioContent {
     kicker: string;
     heading: string;
     subtitle: string;
-    filters: { id: 'all' | ExperienceItem['category']; label: string }[];
     showDetails: string;
     hideDetails: string;
     items: ExperienceItem[];
@@ -93,6 +91,7 @@ export interface PortfolioContent {
     subtitle: string;
     expandPreview: string;
     detailsBtn: string;
+    githubBtn: string;
     items: ProjectItem[];
   };
   skillsSection: {
@@ -131,6 +130,7 @@ export interface PortfolioContent {
   modal: {
     closeLabel: string;
     closeBtn: string;
+    githubRepoBtn: string;
     certHeader: string;
     awardedTo: string;
   };
@@ -184,9 +184,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Combining modern web architecture, precision database engineering, and intelligent AI-powered digital solutions.',
       viewProjectsCta: 'View Projects',
       contactCta: 'Contact Me',
-      uploadPhoto: 'Use Custom 3D Photo',
-      changePhoto: 'Change 3D Photo',
-      resetPhoto: 'Reset',
       modernPrefix: 'A Modern',
       kineticRoles: [
         { ghost: 'AI ENGINEER', main: 'FULLSTACK DEV' },
@@ -241,12 +238,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       heading: 'Experience',
       subtitle:
         '',
-      filters: [
-        { id: 'all', label: 'All Experience' },
-        { id: 'fullstack', label: 'Fullstack Web' },
-        { id: 'creative-ai', label: 'AI & Creative' },
-        { id: 'devops', label: 'Docker & CI/CD' },
-      ],
       showDetails: 'View Details',
       hideDetails: 'Hide Details',
       items: [
@@ -318,6 +309,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         '',
       expandPreview: 'Expand Preview',
       detailsBtn: 'Details',
+      githubBtn: 'GitHub',
       items: [
         {
           id: 'proj-karya-babatan',
@@ -327,6 +319,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'A digital corporate information platform equipped with a Custom CMS for autonomous content management and a RAG-based AI virtual assistant that answers visitor questions in real time grounded in official company documents.',
           image: '/src/assets/images/project_cms_rag_1796283968654.jpg',
+          githubUrl: 'https://github.com/Syahfrianss/karya-babatan-cms-chatbot',
           techStack: ['Next.js', 'Supabase', 'PostgreSQL', 'Chatbot'],
         },
         {
@@ -337,6 +330,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'A full-stack CRUD web application featuring real-time data operations via Ajax & DataTables, multi-role authentication (Admin & User), Docker containerization, and automated CI/CD pipelines through GitLab.',
           image: '/src/assets/images/project_crud_laravel_1796283969619.jpg',
+          githubUrl: 'https://github.com/Syahfrianss/integrated-data-management-laravel',
           techStack: ['Laravel 11', 'PostgreSQL', 'Docker', 'GitLab CI/CD', 'Ajax'],
         },
         {
@@ -347,6 +341,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'web-based payroll management system designed to streamline employee salary processing, featuring secure authentication, role-based access, and comprehensive reporting tools.',
           image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          githubUrl: 'https://github.com/Syahfrianss/employee-payroll-ci3',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
         {
@@ -357,6 +352,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'web-based public complaint management system that allows citizens to submit grievances, track their status, and receive timely responses from relevant authorities, enhancing transparency and civic engagement.',
           image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          githubUrl: 'https://github.com/Syahfrianss/public-complaint-ci3',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
       ],
@@ -383,6 +379,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
             'Participant of the Softskill Seminar "Dare to Dream, Dare to Go Global: Enhance Personal Branding."',
           credentialCode: 'UCC-PB-2026-09',
           category: 'Seminar & Soft Skills',
+          image: '/src/assets/images/cert_unmer_career_1796306524189.jpg',
         },
         {
           id: 'cert-fti-talent',
@@ -393,6 +390,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
             'Training program covering Soft Skills, Industrial Class, & Career Counseling at the Faculty of Information Technology.',
           credentialCode: 'FTI-TU-2026-08',
           category: 'Industrial Training',
+          image: '/src/assets/images/cert_fti_talent_1796306524090.jpg',
         },
         {
           id: 'cert-senasif-10',
@@ -403,6 +401,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
             'Presenter at the National Seminar on Research & Community Service themed "AI & Information Technology as Senses, Intelligent Machines, and Future Connections."',
           credentialCode: 'SENASIF-X-2026',
           category: 'Publication & Speaker',
+          image: '/src/assets/images/cert_senasif_10_1796306525303.jpg',
         },
         {
           id: 'cert-huawei-ai',
@@ -413,6 +412,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
             'Completed the official coursework and certification exam for "Overview of AI" at Huawei ICT Academy.',
           credentialCode: 'HUAWEI-ICT-AI-2025',
           category: 'Technical Certification',
+          image: '/src/assets/images/cert_huawei_ai_1796306525294.jpg',
         },
       ],
     },
@@ -438,6 +438,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
     modal: {
       closeLabel: 'Close preview',
       closeBtn: 'Close Preview',
+      githubRepoBtn: 'GitHub Repository',
       certHeader: 'Certificate & Recognition',
       awardedTo: 'Awarded to',
     },
@@ -458,9 +459,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Menggabungkan arsitektur web modern, pengelolaan basis data yang presisi, serta integrasi sistem cerdas berbasis AI.',
       viewProjectsCta: 'Lihat Project',
       contactCta: 'Hubungi Saya',
-      uploadPhoto: 'Gunakan Foto 3D Sendiri',
-      changePhoto: 'Ganti Foto 3D',
-      resetPhoto: 'Reset',
       modernPrefix: 'A Modern',
       kineticRoles: [
         { ghost: 'AI ENGINEER', main: 'FULLSTACK DEV' },
@@ -515,12 +513,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       heading: 'Pengalaman',
       subtitle:
         '',
-      filters: [
-        { id: 'all', label: 'Semua Pengalaman' },
-        { id: 'fullstack', label: 'Fullstack Web' },
-        { id: 'creative-ai', label: 'AI & Kreatif' },
-        { id: 'devops', label: 'Docker & CI/CD' },
-      ],
       showDetails: 'Lihat Detail',
       hideDetails: 'Sembunyikan Detail',
       items: [
@@ -592,6 +584,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         '',
       expandPreview: 'Perbesar Preview',
       detailsBtn: 'Detail',
+      githubBtn: 'GitHub',
       items: [
         {
           id: 'proj-karya-babatan',
@@ -601,6 +594,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'Platform informasi digital perusahaan yang dilengkapi Custom CMS untuk manajemen konten mandiri serta asisten virtual AI berbasis metode RAG yang menjawab pertanyaan pengunjung secara real-time berdasarkan dokumen resmi perusahaan.',
           image: '/src/assets/images/project_cms_rag_1796283968654.jpg',
+          githubUrl: 'https://github.com/Syahfrianss/karya-babatan-cms-chatbot',
           techStack: ['Next.js', 'Supabase', 'PostgreSQL', 'Chatbot'],
         },
         {
@@ -611,6 +605,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'Aplikasi web CRUD full-stack dengan manajemen data real-time menggunakan Ajax & DataTables, sistem autentikasi multi-role (Admin & User), kontainerisasi Docker, serta otomasi CI/CD melalui GitLab.',
           image: '/src/assets/images/project_crud_laravel_1796283969619.jpg',
+          githubUrl: 'https://github.com/Syahfrianss/integrated-data-management-laravel',
           techStack: ['Laravel 11', 'PostgreSQL', 'Docker', 'GitLab CI/CD', 'Ajax'],
         },
         {
@@ -621,6 +616,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'Aplikasi penggjaian berbasis web untuk manajemen data karyawan, perhitungan gaji, dan laporan penggajian secara real-time.',
           image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          githubUrl: 'https://github.com/Syahfrianss/employee-payroll-ci3',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
         {
@@ -631,6 +627,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           description:
             'Aplikasi pengaduan berbasis web untuk manajemen data pengaduan masyarakat, pelacakan status pengaduan, dan laporan pengaduan secara real-time.',
           image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          githubUrl: 'https://github.com/Syahfrianss/public-complaint-ci3',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
       ],
@@ -657,6 +654,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
             'Peserta Seminar Softskill "Berani Bermimpi, Berani Mendunia: Enhance Personal Branding."',
           credentialCode: 'UCC-PB-2026-09',
           category: 'Seminar & Softskill',
+          image: '/src/assets/images/cert_unmer_career_1796306524189.jpg',
         },
         {
           id: 'cert-fti-talent',
@@ -667,6 +665,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
             'Pelatihan Soft Skills, Industrial Class, & Career Counseling Fakultas Teknologi Informasi.',
           credentialCode: 'FTI-TU-2026-08',
           category: 'Pelatihan Industri',
+          image: '/src/assets/images/cert_fti_talent_1796306524090.jpg',
         },
         {
           id: 'cert-senasif-10',
@@ -677,6 +676,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
             'Pemakalah Seminar Nasional Hasil Penelitian dan Pengabdian Kepada Masyarakat bertema "AI & Teknologi Informasi Sebagai Indra, Mesin Cerdas, dan Koneksi Masa Depan".',
           credentialCode: 'SENASIF-X-2026',
           category: 'Publikasi & Pemakalah',
+          image: '/src/assets/images/cert_senasif_10_1796306525303.jpg',
         },
         {
           id: 'cert-huawei-ai',
@@ -687,6 +687,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
             'Peserta studi dan ujian kursus resmi "Overview of AI" pada program Huawei ICT Academy.',
           credentialCode: 'HUAWEI-ICT-AI-2025',
           category: 'Sertifikasi Teknis',
+          image: '/src/assets/images/cert_huawei_ai_1796306525294.jpg',
         },
       ],
     },
@@ -712,6 +713,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
     modal: {
       closeLabel: 'Tutup preview',
       closeBtn: 'Tutup Preview',
+      githubRepoBtn: 'Repositori GitHub',
       certHeader: 'Sertifikat & Penghargaan',
       awardedTo: 'Diberikan kepada',
     },
