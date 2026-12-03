@@ -125,33 +125,7 @@ export default function ContactSection({ language }: ContactSectionProps) {
             </button>
           </Gsap3DCard>
 
-          {/* WhatsApp / Phone */}
-          <Gsap3DCard
-            as="a"
-            revealOnScroll={false}
-            maxTilt={7}
-            hoverScale={1.018}
-            hoverLift={-4}
-            href={CONTACT_DATA.whatsappExactUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-spotlight group rounded-2xl bg-white/70 hover:bg-purple-50/90 dark:bg-white/[0.04] dark:hover:bg-purple-500/15 border border-purple-200/70 dark:border-white/10 hover:border-purple-400/70 dark:hover:border-purple-400/35 p-5 flex items-center justify-between gap-4 transition-colors"
-          >
-            <div className="relative z-10 flex items-center gap-3.5 min-w-0">
-              <div className="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 border border-emerald-300/80 dark:border-emerald-400/30 flex items-center justify-center text-emerald-700 dark:text-emerald-300 shrink-0">
-                <MessageCircle className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {contactSection.phoneLabel}
-                </p>
-                <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-white tabular-nums">
-                  {CONTACT_DATA.phoneDisplay}
-                </p>
-              </div>
-            </div>
-            <ArrowUpRight className="relative z-10 w-4 h-4 text-slate-400 group-hover:text-purple-700 dark:group-hover:text-purple-200 transition-colors shrink-0" />
-          </Gsap3DCard>
+          
 
           {/* LinkedIn */}
           <Gsap3DCard
@@ -191,7 +165,7 @@ export default function ContactSection({ language }: ContactSectionProps) {
             href={CONTACT_DATA.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="glass-spotlight group rounded-2xl bg-white/70 hover:bg-purple-50/90 dark:bg-white/[0.04] dark:hover:bg-purple-500/15 border border-purple-200/70 dark:border-white/10 hover:border-purple-400/70 dark:hover:border-purple-400/35 p-5 flex items-center justify-between gap-4 transition-colors"
+            className="glass-spotlight group rounded-2xl bg-white/70 hover:bg-purple-50/90 dark:bg-white/[0.04] dark:hover:bg-purple-500/15 border border-purple-200/70 dark:border-white/10 hover:border-purple-400/70 dark:hover:border-purple-400/35 p-5 flex items-center justify-between gap-4 transition-colors md:col-span-2 md:w-1/2 md:justify-self-center"
           >
             <div className="relative z-10 flex items-center gap-3.5 min-w-0">
               <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/[0.08] border border-slate-300/80 dark:border-white/15 flex items-center justify-center text-slate-800 dark:text-slate-200 shrink-0">
