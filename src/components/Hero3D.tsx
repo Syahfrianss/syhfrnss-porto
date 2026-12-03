@@ -252,12 +252,6 @@ export default function Hero3D({ language }: Hero3DProps) {
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-x-0 top-4 sm:top-6 flex flex-col items-center justify-center overflow-hidden z-0"
         >
-          <span className="gsap-backdrop-line font-display font-bold uppercase tracking-[-0.04em] leading-[0.88] text-[13vw] sm:text-[10vw] lg:text-[7.2rem] xl:text-[8.2rem] bg-gradient-to-b from-purple-900/15 via-purple-600/10 to-transparent dark:from-white/15 dark:via-purple-300/10 dark:to-transparent bg-clip-text text-transparent">
-            FULLSTACK
-          </span>
-          <span className="gsap-backdrop-line font-display font-bold uppercase tracking-[-0.03em] leading-[0.88] text-[12vw] sm:text-[9.5vw] lg:text-[6.8rem] xl:text-[7.8rem] hero-text-outline -mt-1 sm:-mt-2.5">
-            DEVELOPER
-          </span>
         </div>
 
         {/* Main 3-Zone Hero Grid */}
