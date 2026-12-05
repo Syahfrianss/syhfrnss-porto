@@ -30,7 +30,7 @@ export default function App() {
         return saved;
       }
     }
-    return 'id';
+    return 'en';
   });
 
   useEffect(() => {
