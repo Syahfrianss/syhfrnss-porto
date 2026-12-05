@@ -182,10 +182,7 @@ export default function ImageModal({ language, payload, onClose }: ImageModalPro
                         <Calendar className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                         <span>{payload.item.date}</span>
                       </div>
-                      <div className="flex items-center gap-2 font-mono text-purple-800 dark:text-purple-200 tabular-nums">
-                        <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                        <span>{payload.item.credentialCode}</span>
-                      </div>
+                      
                     </div>
 
                     <button

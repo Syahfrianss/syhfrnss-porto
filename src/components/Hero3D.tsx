@@ -311,7 +311,7 @@ export default function Hero3D({ language }: Hero3DProps) {
                   src={HERO_IMAGE_PATH}
                   alt={`3D Character of ${hero.name}`}
                   referrerPolicy="no-referrer"
-                  className="w-full max-w-[250px] sm:max-w-[310px] lg:max-w-[350px] xl:max-w-[390px] max-h-[46vh] lg:max-h-[54vh] h-auto object-contain select-none pointer-events-none [mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)] drop-shadow-[0_18px_36px_rgba(109,40,217,0.22)] dark:drop-shadow-[0_0_40px_rgba(168,85,247,0.4)]"
+                  className="w-full max-w-[250px] sm:max-w-[310px] lg:max-w-[350px] xl:max-w-[390px] max-h-[46vh] lg:max-h-[54vh] h-auto object-contain select-none pointer-events-none [mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)]"
                 />
               </motion.div>
             </motion.div>
@@ -372,7 +372,7 @@ export default function Hero3D({ language }: Hero3DProps) {
             {/* Profile Photo */}
             <div className="relative w-44 sm:w-[175px] xl:w-[190px] aspect-[3/4] shrink-0 rounded-2xl overflow-hidden border border-purple-300/70 dark:border-purple-400/25 shadow-[0_14px_32px_-10px_rgba(124,58,237,0.28)] dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.65)] bg-purple-100/60 dark:bg-white/[0.04]">
               <img
-                src="/assets/aistudio/me_916f2d5f.jpeg"
+                src="/src/assets/images/profile-picture/me_916f2d5f.jpeg"
                 alt={hero.name}
                 className="w-full h-full object-cover object-[50%_22%]"
               />

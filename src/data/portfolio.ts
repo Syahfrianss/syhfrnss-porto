@@ -136,7 +136,7 @@ export interface PortfolioContent {
   };
 }
 
-export const HERO_IMAGE_PATH = '/assets/aistudio/3d_me_52c210d6.png';
+export const HERO_IMAGE_PATH = '/src/assets/images/profile-picture/me.png';
 
 export const TECHNICAL_SKILLS: TechItem[] = [
   { name: 'Next.js', category: 'technical', accent: '#c084fc' },
@@ -318,7 +318,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           category: 'Fullstack Web',
           description:
             'A digital corporate information platform equipped with a Custom CMS for autonomous content management and a RAG-based AI virtual assistant that answers visitor questions in real time grounded in official company documents.',
-          image: '/src/assets/images/project_cms_rag_1796283968654.jpg',
+          image: '/src/assets/images/mockupkyb.png',
           githubUrl: 'https://github.com/Syahfrianss/kyb-company-profile',
           techStack: ['Next.js', 'Supabase', 'PostgreSQL', 'Chatbot'],
         },
@@ -329,7 +329,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           category: 'Backend Web',
           description:
             'A full-stack CRUD web application featuring real-time data operations via Ajax & DataTables, multi-role authentication (Admin & User), Docker containerization, and automated CI/CD pipelines through GitLab.',
-          image: '/src/assets/images/project_crud_laravel_1796283969619.jpg',
+          image: '/src/assets/images/mockupcrud.png',
           githubUrl: 'https://github.com/Syahfrianss/project-crud',
           techStack: ['Laravel 11', 'PostgreSQL', 'Docker', 'GitLab CI/CD', 'Ajax'],
         },
@@ -340,7 +340,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           category: 'Fullstack Web',
           description:
             'web-based payroll management system designed to streamline employee salary processing, featuring secure authentication, role-based access, and comprehensive reporting tools.',
-          image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          image: '/src/assets/images/mockuppenggajian.png',
           githubUrl: 'https://github.com/Syahfrianss/ci-penggajian-web',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
@@ -351,7 +351,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           category: 'Fullstack Web',
           description:
             'web-based public complaint management system that allows citizens to submit grievances, track their status, and receive timely responses from relevant authorities, enhancing transparency and civic engagement.',
-          image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          image: '/src/assets/images/mockuppengaduan.png',
           githubUrl: 'https://github.com/Syahfrianss/ci-pengaduan-masyarakat',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
@@ -377,7 +377,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           title: 'Personal Branding Softskill Seminar',
           subtitle:
             'Participant of the Softskill Seminar "Dare to Dream, Dare to Go Global: Enhance Personal Branding."',
-          credentialCode: 'UCC-PB-2026-09',
+          credentialCode: '',
           category: 'Seminar & Soft Skills',
           image: '/src/assets/images/cert_unmer_career_1796306524189.jpg',
         },
@@ -388,7 +388,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           title: 'Soft Skills, Industrial Class & Career Counseling',
           subtitle:
             'Training program covering Soft Skills, Industrial Class, & Career Counseling at the Faculty of Information Technology.',
-          credentialCode: 'FTI-TU-2026-08',
+          credentialCode: '',
           category: 'Industrial Training',
           image: '/src/assets/images/cert_fti_talent_1796306524090.jpg',
         },
@@ -399,7 +399,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           title: 'National Seminar Presenter',
           subtitle:
             'Presenter at the National Seminar on Research & Community Service themed "AI & Information Technology as Senses, Intelligent Machines, and Future Connections."',
-          credentialCode: 'SENASIF-X-2026',
+          credentialCode: '',
           category: 'Publication & Speaker',
           image: '/src/assets/images/cert_senasif_10_1796306525303.jpg',
         },
@@ -410,7 +410,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           title: 'Overview of AI',
           subtitle:
             'Completed the official coursework and certification exam for "Overview of AI" at Huawei ICT Academy.',
-          credentialCode: 'HUAWEI-ICT-AI-2025',
+          credentialCode: '',
           category: 'Technical Certification',
           image: '/src/assets/images/cert_huawei_ai_1796306525294.jpg',
         },
@@ -593,7 +593,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           category: 'Fullstack Web',
           description:
             'Platform informasi digital perusahaan yang dilengkapi Custom CMS untuk manajemen konten mandiri serta asisten virtual AI berbasis metode RAG yang menjawab pertanyaan pengunjung secara real-time berdasarkan dokumen resmi perusahaan.',
-          image: '/src/assets/images/project_cms_rag_1796283968654.jpg',
+          image: '/src/assets/images/mockupkyb.png',
           githubUrl: 'https://github.com/Syahfrianss/kyb-company-profile',
           techStack: ['Next.js', 'Supabase', 'PostgreSQL', 'Chatbot'],
         },
@@ -604,7 +604,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           category: 'Backend Web',
           description:
             'Aplikasi web CRUD full-stack dengan manajemen data real-time menggunakan Ajax & DataTables, sistem autentikasi multi-role (Admin & User), kontainerisasi Docker, serta otomasi CI/CD melalui GitLab.',
-          image: '/src/assets/images/project_crud_laravel_1796283969619.jpg',
+          image: '/src/assets/images/mockupcrud.png',
           githubUrl: 'https://github.com/Syahfrianss/project-crud',
           techStack: ['Laravel 11', 'PostgreSQL', 'Docker', 'GitLab CI/CD', 'Ajax'],
         },
@@ -615,7 +615,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           category: 'Fullstack Web',
           description:
             'Aplikasi penggjaian berbasis web untuk manajemen data karyawan, perhitungan gaji, dan laporan penggajian secara real-time.',
-          image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          image: '/src/assets/images/mockuppenggajian.png',
           githubUrl: 'https://github.com/Syahfrianss/ci-penggajian-web',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
@@ -626,7 +626,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           category: 'Fullstack Web',
           description:
             'Aplikasi pengaduan berbasis web untuk manajemen data pengaduan masyarakat, pelacakan status pengaduan, dan laporan pengaduan secara real-time.',
-          image: '/src/assets/images/project_fti_portal_1796283969137.jpg',
+          image: '/src/assets/images/mockuppengaduan.png',
           githubUrl: 'https://github.com/Syahfrianss/ci-pengaduan-masyarakat',
           techStack: ['Codeigniter 3', 'PHP', 'MySQL'],
         },
@@ -652,7 +652,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           title: 'Seminar Softskill Personal Branding',
           subtitle:
             'Peserta Seminar Softskill "Berani Bermimpi, Berani Mendunia: Enhance Personal Branding."',
-          credentialCode: 'UCC-PB-2026-09',
+          credentialCode: '',
           category: 'Seminar & Softskill',
           image: '/src/assets/images/cert_unmer_career_1796306524189.jpg',
         },
@@ -663,7 +663,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           title: 'Soft Skills, Industrial Class & Career Counseling',
           subtitle:
             'Pelatihan Soft Skills, Industrial Class, & Career Counseling Fakultas Teknologi Informasi.',
-          credentialCode: 'FTI-TU-2026-08',
+          credentialCode: '',
           category: 'Pelatihan Industri',
           image: '/src/assets/images/cert_fti_talent_1796306524090.jpg',
         },
@@ -674,7 +674,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           title: 'Pemakalah Seminar Nasional',
           subtitle:
             'Pemakalah Seminar Nasional Hasil Penelitian dan Pengabdian Kepada Masyarakat bertema "AI & Teknologi Informasi Sebagai Indra, Mesin Cerdas, dan Koneksi Masa Depan".',
-          credentialCode: 'SENASIF-X-2026',
+          credentialCode: '',
           category: 'Publikasi & Pemakalah',
           image: '/src/assets/images/cert_senasif_10_1796306525303.jpg',
         },
@@ -685,7 +685,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           title: 'Overview of AI',
           subtitle:
             'Peserta studi dan ujian kursus resmi "Overview of AI" pada program Huawei ICT Academy.',
-          credentialCode: 'HUAWEI-ICT-AI-2025',
+          credentialCode: '',
           category: 'Sertifikasi Teknis',
           image: '/src/assets/images/cert_huawei_ai_1796306525294.jpg',
         },
