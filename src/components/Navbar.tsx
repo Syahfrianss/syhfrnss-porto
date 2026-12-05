@@ -82,7 +82,7 @@ export default function Navbar({
           }}
           className="justify-self-start font-display text-base sm:text-lg font-bold tracking-wider text-slate-900 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-500 rounded-md"
         >
-          ARRAFI<span className="text-purple-600 dark:text-purple-400">.</span>
+          Syhfrianss<span className="text-purple-600 dark:text-purple-400">.</span>
         </a>
 
         {/* Zone 2: Primary Navigation Links (Centered) */}
