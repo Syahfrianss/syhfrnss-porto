@@ -160,7 +160,7 @@ export const TOOL_PLATFORMS: TechItem[] = [
 
 export const CONTACT_DATA = {
   email: 'syahfrianarrafi@gmail.com',
-  phoneDisplay: '081282644995',
+  phoneDisplay: '',
   linkedinLabel: 'Syahfrian Arrafi',
   linkedinUrl: 'https://linkedin.com/in/syahfrian-arrafi',
   githubLabel: 'Syahfrianss',
