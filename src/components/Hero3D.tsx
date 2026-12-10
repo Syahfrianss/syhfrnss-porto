@@ -2,16 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowDownRight, GraduationCap, Mail, MapPin } from 'lucide-react';
-import { HERO_IMAGE_PATH, PORTFOLIO_CONTENT, type Language } from '../data/portfolio';
+import { HERO_IMAGE_PATH, PORTFOLIO_CONTENT } from '../data/portfolio';
 import Gsap3DCard from './Gsap3DCard';
 import GsapRevealText from './GsapRevealText';
 
-interface Hero3DProps {
-  language: Language;
-}
-
-export default function Hero3D({ language }: Hero3DProps) {
-  const { hero } = PORTFOLIO_CONTENT[language];
+export default function Hero3D() {
+  const { hero } = PORTFOLIO_CONTENT;
   const stageRef = useRef<HTMLDivElement>(null);
   const heroCopyRef = useRef<HTMLDivElement>(null);
   const kineticRef = useRef<HTMLDivElement>(null);
@@ -113,7 +109,7 @@ export default function Hero3D({ language }: Hero3DProps) {
     return () => window.clearInterval(timer);
   }, [hero.kineticRoles.length]);
 
-  // GSAP character-level smooth entrance whenever roleIndex or language changes
+  // GSAP character-level smooth entrance whenever roleIndex changes
   useLayoutEffect(() => {
     const container = kineticRef.current;
     if (!container) return;
@@ -159,7 +155,7 @@ export default function Hero3D({ language }: Hero3DProps) {
     }, kineticRef);
 
     return () => ctx.revert();
-  }, [roleIndex, language]);
+  }, [roleIndex]);
 
   // GSAP subtle fluid entrance for hero subtitle, tagline, and backdrop typography
   useLayoutEffect(() => {
@@ -204,7 +200,7 @@ export default function Hero3D({ language }: Hero3DProps) {
     });
 
     return () => ctx.revert();
-  }, [language]);
+  }, []);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);

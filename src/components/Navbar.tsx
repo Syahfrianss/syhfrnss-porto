@@ -1,21 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Languages, Menu, Moon, Sun, X } from 'lucide-react';
-import { PORTFOLIO_CONTENT, type Language } from '../data/portfolio';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { PORTFOLIO_CONTENT } from '../data/portfolio';
 
 interface NavbarProps {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
-  language: Language;
-  onToggleLanguage: () => void;
 }
 
 export default function Navbar({
   theme,
   onToggleTheme,
-  language,
-  onToggleLanguage,
 }: NavbarProps) {
-  const content = PORTFOLIO_CONTENT[language];
+  const content = PORTFOLIO_CONTENT;
   const [activeSection, setActiveSection] = useState<string>('profile');
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState<boolean>(false);
@@ -66,7 +62,7 @@ export default function Navbar({
   return (
     <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4">
       <nav
-        aria-label={language === 'en' ? 'Main Navigation' : 'Navigasi Utama'}
+        aria-label="Main Navigation"
         className={`max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-4 lg:gap-6 transition-all duration-300 ${
           scrolled
             ? 'bg-white/85 dark:bg-[#0b0718]/85 backdrop-blur-xl border border-purple-200/70 dark:border-white/15 shadow-[0_12px_36px_-10px_rgba(76,29,149,0.16)] dark:shadow-[0_12px_40px_-10px_rgba(0,0,0,0.85)]'
@@ -115,24 +111,8 @@ export default function Navbar({
           })}
         </div>
 
-        {/* Zone 3: Language Switcher + Light/Dark Toggle + Primary CTA + Mobile Menu */}
+        {/* Zone 3: Light/Dark Toggle + Primary CTA + Mobile Menu */}
         <div className="flex items-center gap-2 shrink-0 justify-self-end">
-          {/* Language Toggle (EN / ID) */}
-          <button
-            type="button"
-            onClick={onToggleLanguage}
-            aria-label={
-              language === 'en'
-                ? 'Switch language to Indonesian'
-                : 'Ganti bahasa ke Inggris'
-            }
-            title={language === 'en' ? 'Switch to Bahasa Indonesia' : 'Ganti ke Bahasa Inggris'}
-            className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl bg-purple-100/70 hover:bg-purple-200/80 dark:bg-white/[0.06] dark:hover:bg-white/[0.14] border border-purple-200/80 dark:border-white/15 text-xs font-semibold text-purple-900 dark:text-purple-100 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
-          >
-            <Languages className="w-3.5 h-3.5 text-purple-700 dark:text-purple-300" />
-            <span className="tabular-nums">{language === 'en' ? 'EN' : 'ID'}</span>
-          </button>
-
           {/* Light / Dark Mode Toggle */}
           <button
             type="button"

@@ -9,16 +9,12 @@ import {
   MapPin,
   MessageCircle,
 } from 'lucide-react';
-import { CONTACT_DATA, PORTFOLIO_CONTENT, type Language } from '../data/portfolio';
+import { CONTACT_DATA, PORTFOLIO_CONTENT } from '../data/portfolio';
 import Gsap3DCard from './Gsap3DCard';
 import GsapRevealText from './GsapRevealText';
 
-interface ContactSectionProps {
-  language: Language;
-}
-
-export default function ContactSection({ language }: ContactSectionProps) {
-  const { hero, contactSection } = PORTFOLIO_CONTENT[language];
+export default function ContactSection() {
+  const { hero, contactSection } = PORTFOLIO_CONTENT;
   const [copiedToast, setCopiedToast] = useState(false);
 
   const handleCopyEmail = async () => {

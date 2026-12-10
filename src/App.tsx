@@ -7,7 +7,6 @@ import ProjectsSection from './components/ProjectsSection';
 import SkillsCertsSection from './components/SkillsCertsSection';
 import ContactSection from './components/ContactSection';
 import ImageModal, { type ModalPayload } from './components/ImageModal';
-import type { Language } from './data/portfolio';
 
 type ThemeMode = 'dark' | 'light';
 
@@ -23,16 +22,6 @@ export default function App() {
     return 'dark';
   });
 
-  const [language, setLanguage] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem('portfolio-lang');
-      if (saved === 'en' || saved === 'id') {
-        return saved;
-      }
-    }
-    return 'en';
-  });
-
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -43,17 +32,8 @@ export default function App() {
     window.localStorage.setItem('portfolio-theme', theme);
   }, [theme]);
 
-  useEffect(() => {
-    document.documentElement.lang = language;
-    window.localStorage.setItem('portfolio-lang', language);
-  }, [language]);
-
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  const toggleLanguage = () => {
-    setLanguage((prev) => (prev === 'en' ? 'id' : 'en'));
   };
 
   return (
@@ -62,31 +42,23 @@ export default function App() {
       <BackgroundParticles theme={theme} />
 
       {/* Sticky Glassmorphic Navigation Bar */}
-      <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        language={language}
-        onToggleLanguage={toggleLanguage}
-      />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
       {/* Main Content Flow */}
       <main className="relative z-10">
-        <Hero3D language={language} />
-        <ExperienceSection language={language} />
+        <Hero3D />
+        <ExperienceSection />
         <ProjectsSection
-          language={language}
           onSelectProject={(item) => setModalPayload({ type: 'project', item })}
         />
         <SkillsCertsSection
-          language={language}
           onSelectCertificate={(item) => setModalPayload({ type: 'certificate', item })}
         />
-        <ContactSection language={language} />
+        <ContactSection />
       </main>
 
       {/* Lightbox Modal for Project Previews & Certificates */}
       <ImageModal
-        language={language}
         payload={modalPayload}
         onClose={() => setModalPayload(null)}
       />

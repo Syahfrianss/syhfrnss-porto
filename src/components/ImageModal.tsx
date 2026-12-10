@@ -4,7 +4,6 @@ import { Award, Calendar, ExternalLink, Github, Layers, ShieldCheck, X } from 'l
 import {
   PORTFOLIO_CONTENT,
   type CertificateItem,
-  type Language,
   type ProjectItem,
 } from '../data/portfolio';
 
@@ -14,13 +13,12 @@ export type ModalPayload =
   | null;
 
 interface ImageModalProps {
-  language: Language;
   payload: ModalPayload;
   onClose: () => void;
 }
 
-export default function ImageModal({ language, payload, onClose }: ImageModalProps) {
-  const { modal } = PORTFOLIO_CONTENT[language];
+export default function ImageModal({ payload, onClose }: ImageModalProps) {
+  const { modal } = PORTFOLIO_CONTENT;
   const [certImgFailed, setCertImgFailed] = useState(false);
 
   useEffect(() => {

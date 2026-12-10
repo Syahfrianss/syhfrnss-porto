@@ -1,15 +1,11 @@
 import { useState } from 'react';
 import { Briefcase, ChevronDown, ChevronUp } from 'lucide-react';
-import { PORTFOLIO_CONTENT, type Language } from '../data/portfolio';
+import { PORTFOLIO_CONTENT } from '../data/portfolio';
 import Gsap3DCard from './Gsap3DCard';
 import GsapRevealText from './GsapRevealText';
 
-interface ExperienceSectionProps {
-  language: Language;
-}
-
-export default function ExperienceSection({ language }: ExperienceSectionProps) {
-  const { experienceSection } = PORTFOLIO_CONTENT[language];
+export default function ExperienceSection() {
+  const { experienceSection } = PORTFOLIO_CONTENT;
   const [expandedId, setExpandedId] = useState<string>(experienceSection.items[0].id);
 
   return (

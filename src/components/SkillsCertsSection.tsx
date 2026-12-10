@@ -21,14 +21,12 @@ import {
   TECHNICAL_SKILLS,
   TOOL_PLATFORMS,
   type CertificateItem,
-  type Language,
   type TechItem,
 } from '../data/portfolio';
 import Gsap3DCard from './Gsap3DCard';
 import GsapRevealText from './GsapRevealText';
 
 interface SkillsCertsSectionProps {
-  language: Language;
   onSelectCertificate: (cert: CertificateItem) => void;
 }
 
@@ -50,10 +48,9 @@ function getTechIcon(name: string): ReactNode {
 }
 
 export default function SkillsCertsSection({
-  language,
   onSelectCertificate,
 }: SkillsCertsSectionProps) {
-  const { skillsSection } = PORTFOLIO_CONTENT[language];
+  const { skillsSection } = PORTFOLIO_CONTENT;
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const renderTechCard = (item: TechItem) => (

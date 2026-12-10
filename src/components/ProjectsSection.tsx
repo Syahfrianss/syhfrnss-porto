@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import { ArrowUpRight, Github, Layers, Maximize2 } from 'lucide-react';
-import { PORTFOLIO_CONTENT, type Language, type ProjectItem } from '../data/portfolio';
+import { PORTFOLIO_CONTENT, type ProjectItem } from '../data/portfolio';
 import Gsap3DCard from './Gsap3DCard';
 import GsapRevealText from './GsapRevealText';
 
 interface ProjectsSectionProps {
-  language: Language;
   onSelectProject: (project: ProjectItem) => void;
 }
 
-export default function ProjectsSection({ language, onSelectProject }: ProjectsSectionProps) {
-  const { projectsSection } = PORTFOLIO_CONTENT[language];
+export default function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+  const { projectsSection } = PORTFOLIO_CONTENT;
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
